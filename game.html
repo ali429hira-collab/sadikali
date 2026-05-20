@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Powered Computer Learning Game</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to right,#74ebd5,#ACB6E5);
+}
+
+header{
+    background:#0d1b52;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    margin:0;
+}
+
+nav{
+    background:#142b7a;
+    padding:10px;
+    text-align:center;
+}
+
+nav button{
+    margin:10px;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ffffff;
+    color:#142b7a;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+nav button:hover{
+    background:#ffd166;
+}
+
+.section{
+    display:none;
+    padding:20px;
+}
+
+.active{
+    display:block;
+}
+
+.card{
+    background:white;
+    max-width:800px;
+    margin:auto;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    color:#0d1b52;
+}
+
+#instruction{
+    font-size:30px;
+    margin:20px;
+    color:#1d3557;
+}
+
+#message{
+    font-size:28px;
+    font-weight:bold;
+}
+
+#score,
+#timer,
+#level{
+    font-size:24px;
+    margin:10px;
+    color:#d62828;
+}
+
+.start-btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    background:#118ab2;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.start-btn:hover{
+    background:#0a6c8d;
+}
+
+.quiz-btn{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    background:#06d6a0;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.quiz-btn:hover{
+    background:#04a57b;
+}
+
+.mouse-box{
+    width:100px;
+    height:100px;
+    background:red;
+    position:absolute;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.typing-box{
+    font-size:28px;
+    margin:20px;
+    color:#1d3557;
+}
+
+input{
+    padding:15px;
+    width:300px;
+    font-size:20px;
+    border-radius:10px;
+    border:2px solid #1d3557;
+}
+
+.dictionary{
+    text-align:left;
+    font-size:22px;
+    line-height:2;
+}
+
+footer{
+    background:#0d1b52;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 AI Powered Computer Learning Game</h1>
+    <p>Primary Students Computer Skill Development</p>
+</header>
+
+<nav>
+    <button onclick="showSection('home')">🏠 Home</button>
+    <button onclick="showSection('keyboard')">⌨ Keyboard Game</button>
+    <button onclick="showSection('mouse')">🖱 Mouse Game</button>
+    <button onclick="showSection('typing')">⌨ Typing Game</button>
+    <button onclick="showSection('quiz')">❓ Quiz</button>
+    <button onclick="showSection('dictionary')">📘 Dictionary</button>
+</nav>
+
+<div id="home" class="section active">
+    <div class="card">
+        <h2>Welcome Student</h2>
+
+        <p style="font-size:22px;">
+            Learn Computer Skills with Fun Games
+        </p>
+
+        <p style="font-size:22px;">
+            કમ્પ્યુટર મજા સાથે શીખો
+        </p>
+
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" width="250">
+    </div>
+</div>
+
+<div id="keyboard" class="section">
+    <div class="card">
+
+        <h2>⌨ Keyboard Challenge</h2>
+
+        <div id="instruction">
+            Press ENTER Key
+        </div>
+
+        <div id="message"></div>
+
+        <div id="score">Score : 0</div>
+
+        <div id="level">Level : 1</div>
+
+        <button class="start-btn" onclick="startKeyboardGame()">
+            Start Keyboard Game
+        </button>
+
+    </div>
+</div>
+
+<div id="mouse" class="section">
+    <div class="card">
+
+        <h2>🖱 Mouse Click Game</h2>
+
+        <p style="font-size:22px;">
+            Click the Red Ball Fast!
+        </p>
+
+        <div id="mouseScore">Score : 0</div>
+
+        <button class="start-btn" onclick="startMouseGame()">
+            Start Mouse Game
+        </button>
+
+    </div>
+
+    <div id="mouseTarget" class="mouse-box" style="display:none;"></div>
+</div>
+
+<div id="typing" class="section">
+    <div class="card">
+
+        <h2>⌨ Typing Speed Game</h2>
+
+        <div class="typing-box" id="typingWord">
+            computer
+        </div>
+
+        <input type="text" id="typingInput" placeholder="Type Here">
+
+        <br><br>
+
+        <button class="start-btn" onclick="checkTyping()">
+            Check Typing
+        </button>
+
+        <div id="typingResult"></div>
+
+    </div>
+</div>
+
+<div id="quiz" class="section">
+    <div class="card">
+
+        <h2>❓ Computer Quiz</h2>
+
+        <h3>
+            Which device is used to move cursor?
+        </h3>
+
+        <button class="quiz-btn" onclick="quizAnswer('wrong')">
+            Keyboard
+        </button>
+
+        <button class="quiz-btn" onclick="quizAnswer('correct')">
+            Mouse
+        </button>
+
+        <button class="quiz-btn" onclick="quizAnswer('wrong')">
+            Monitor
+        </button>
+
+        <div id="quizMessage"></div>
+
+    </div>
+</div>
+
+<div id="dictionary" class="section">
+    <div class="card">
+
+        <h2>📘 Gujarati-English Dictionary</h2>
+
+        <div class="dictionary">
+
+            <b>Keyboard</b> = કીબોર્ડ
+            <br>
+
+            <b>Mouse</b> = માઉસ
+            <br>
+
+            <b>Monitor</b> = મોનિટર
+            <br>
+
+            <b>CPU</b> = સીપીયુ
+            <br>
+
+            <b>Printer</b> = પ્રિન્ટર
+            <br>
+
+            <b>Spacebar</b> = સ્પેસબાર
+            <br>
+
+            <b>Enter Key</b> = એન્ટર કી
+            <br>
+
+            <b>Folder</b> = ફોલ્ડર
+            <br>
+
+            <b>File</b> = ફાઇલ
+            <br>
+
+            <b>Paint</b> = પેઇન્ટ
+            <br>
+
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    AI Capstone Project | Computer Learning Game
+</footer>
+
+<script>
+
+function showSection(sectionId){
+
+    let sections = document.querySelectorAll('.section');
+
+    sections.forEach(function(section){
+        section.classList.remove('active');
+    });
+
+    document.getElementById(sectionId).classList.add('active');
+}
+
+
+let score = 0;
+let level = 1;
+let currentInstruction = 0;
+let gameStarted = false;
+
+const instructions = [
+
+    {
+        text:'Press ENTER Key',
+        key:'Enter'
+    },
+
+    {
+        text:'Press SPACEBAR',
+        key:' '
+    },
+
+    {
+        text:'Press A',
+        key:'a'
+    },
+
+    {
+        text:'Press B',
+        key:'b'
+    },
+
+    {
+        text:'Press ARROW UP',
+        key:'ArrowUp'
+    },
+
+    {
+        text:'Press ARROW DOWN',
+        key:'ArrowDown'
+    }
+
+];
+
+function startKeyboardGame(){
+
+    gameStarted = true;
+
+    score = 0;
+
+    level = 1;
+
+    currentInstruction = 0;
+
+    document.getElementById('score').innerHTML = 'Score : 0';
+
+    document.getElementById('level').innerHTML = 'Level : 1';
+
+    showInstruction();
+}
+
+function showInstruction(){
+
+    document.getElementById('instruction').innerHTML =
+    instructions[currentInstruction].text;
+}
+
+
+document.addEventListener('keydown', function(event){
+
+    if(!gameStarted){
+        return;
+    }
+
+    let expectedKey = instructions[currentInstruction].key;
+
+    if(event.key === expectedKey){
+
+        document.getElementById('message').innerHTML =
+        '✅ Correct';
+
+        document.getElementById('message').style.color = 'green';
+
+        score++;
+
+        level++;
+
+        document.getElementById('score').innerHTML =
+        'Score : ' + score;
+
+        document.getElementById('level').innerHTML =
+        'Level : ' + level;
+
+        currentInstruction++;
+
+        if(currentInstruction >= instructions.length){
+
+            document.getElementById('instruction').innerHTML =
+            '🎉 Game Completed';
+
+            document.getElementById('message').innerHTML =
+            'Excellent Work';
+
+            gameStarted = false;
+
+            return;
+        }
+
+        setTimeout(showInstruction,1000);
+    }
+
+    else{
+
+        document.getElementById('message').innerHTML =
+        '❌ Wrong Key';
+
+        document.getElementById('message').style.color = 'red';
+    }
+
+});
+
+
+let mouseScore = 0;
+
+function startMouseGame(){
+
+    mouseScore = 0;
+
+    moveTarget();
+
+    document.getElementById('mouseTarget').style.display = 'block';
+}
+
+function moveTarget(){
+
+    let target = document.getElementById('mouseTarget');
+
+    let x = Math.random() * (window.innerWidth - 120);
+
+    let y = Math.random() * (window.innerHeight - 120);
+
+    target.style.left = x + 'px';
+
+    target.style.top = y + 'px';
+}
+
+
+document.getElementById('mouseTarget').addEventListener('click', function(){
+
+    mouseScore++;
+
+    document.getElementById('mouseScore').innerHTML =
+    'Score : ' + mouseScore;
+
+    moveTarget();
+});
+
+
+function checkTyping(){
+
+    let words = [
+        'computer',
+        'keyboard',
+        'mouse',
+        'monitor',
+        'paint'
+    ];
+
+    let currentWord = document.getElementById('typingWord').innerHTML;
+
+    let typedWord = document.getElementById('typingInput').value;
+
+    if(currentWord === typedWord){
+
+        document.getElementById('typingResult').innerHTML =
+        '✅ Correct Typing';
+
+        document.getElementById('typingResult').style.color = 'green';
+
+        let nextWord = words[Math.floor(Math.random()*words.length)];
+
+        document.getElementById('typingWord').innerHTML = nextWord;
+
+        document.getElementById('typingInput').value = '';
+    }
+
+    else{
+
+        document.getElementById('typingResult').innerHTML =
+        '❌ Wrong Typing';
+
+        document.getElementById('typingResult').style.color = 'red';
+    }
+}
+
+
+function quizAnswer(answer){
+
+    if(answer === 'correct'){
+
+        document.getElementById('quizMessage').innerHTML =
+        '✅ Correct Answer';
+
+        document.getElementById('quizMessage').style.color = 'green';
+    }
+
+    else{
+
+        document.getElementById('quizMessage').innerHTML =
+        '❌ Wrong Answer';
+
+        document.getElementById('quizMessage').style.color = 'red';
+    }
+}
+
+</script>
+
+</body>
+</html>
+
